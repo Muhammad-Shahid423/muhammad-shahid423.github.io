@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muhammad Shahid, Senior Flutter Engineer</title>
+<meta name="claude:search" content="Portfolio website of a senior Flutter engineer and technical lead in Dubai. Shows skill cards with levels, mobile projects with phone screens and app images, including a food delivery app and its restaurant partner app, how he leads a codebase, work history, a CV download, contact details and a message form. Has a fixed top menu with a light and dark switch. Opens on a live nautical chart with a safety depth slider. Chart blues, land yellow and magenta. Also: personal site, developer portfolio, CV site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Muhammad Shahid, senior Flutter engineer and technical lead in Dubai. Mobile architecture for iOS and Android.">
+<link rel="canonical" href="https://muhammad-shahid423.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muhammad-shahid423.github.io/">
+<meta property="og:title" content="Muhammad Shahid, Senior Flutter Engineer">
+<meta property="og:description" content="Senior Flutter engineer and technical lead in Dubai. Seven years building iOS and Android apps, from navigation charts at sea to food delivery.">
+<meta property="og:image" content="https://muhammad-shahid423.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Shahid, beside an illustrated nautical chart with a planned route into a harbour.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071018);--ink:light-dark(#10202b,#d9e4ea);--soft:light-dark(#41545f,#9fb2bd);
+--deep:light-dark(#ffffff,#071018);--mid:light-dark(#cfeaf8,#0c2a3e);--shoal:light-dark(#8fcdee,#12456a);--very:light-dark(#57aede,#1a6394);
+--land:light-dark(#f4d985,#4a3f17);--landink:light-dark(#2b2410,#efe2b4);--coast:light-dark(#3a3520,#b9a763);
+--mag:light-dark(#a8116f,#f07cc4);--magfill:light-dark(#a8116f,#7d0f54);--line:light-dark(#b9ccd6,#24404f);--tint:light-dark(#fbe7f3,#3a1430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;font-weight:750;letter-spacing:-.015em}
+h1{font-size:clamp(38px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:21px;letter-spacing:0}
+p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+
+
+#hero{position:relative;background:var(--deep);border-bottom:1.5px solid var(--coast)}
+#hero .in{position:relative;z-index:1;pointer-events:none}#hero .in a,#hero .in input{pointer-events:auto}
+#hero .band{padding-block:0}
+#sea{position:relative}
+#chart{display:block;width:100%;height:400px;touch-action:pan-y}
+#play{position:absolute;right:16px;bottom:16px;z-index:2;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1.5px solid var(--coast);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+#play:hover{color:var(--mag);border-color:var(--mag)}#play svg{width:18px;height:18px;fill:currentColor}
+#play .go1,#play.off .stop{display:none}#play.off .go1{display:block}
+#say{padding:34px 0 30px;max-width:520px}
+#say p{margin-top:18px;font-size:19px;line-height:1.5}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;font-weight:650;text-decoration:none;border:1.5px solid var(--ink)}
+.go a:first-child{background:var(--ink);color:var(--bg)}
+#ctl{padding:16px max(5vw,16px);background:var(--bg);border-top:1.5px solid var(--coast)}
+#ctl .in{display:grid;gap:6px 32px;align-items:center}
+#ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-weight:650}
+#ctl input{flex:1 1 180px;max-width:320px;height:44px;margin:0;accent-color:var(--mag)}
+#state{font-weight:650}#state.bad{color:var(--mag)}
+small{font-size:14px;color:var(--soft);line-height:1.45}
+@media(min-width:1040px){
+ #hero .band{position:absolute;inset:0;z-index:1;pointer-events:none}
+ #chart{height:clamp(460px,min(calc(100vh - 158px),50vw),700px)}
+ #say{padding-top:clamp(48px,9vh,110px);max-width:490px}#say h1{white-space:nowrap;font-size:50px}
+ #ctl .in{grid-template-columns:auto 1fr auto}#ctl input{width:240px}
+}
+
+#bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent}
+#bar.on{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--line)}
+#bar>div{max-width:1240px;margin:auto;height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-inline:max(5vw,16px)}
+@media(min-width:1378px){#bar>div{margin-inline:auto}}
+#me{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:20px;font-weight:750;letter-spacing:-.01em}
+#me img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--mid);border:2px solid color-mix(in srgb,var(--mag) 45%,transparent)}
+#me b{color:var(--mag)}
+#bar nav{display:flex;gap:4px}
+#bar nav a{position:relative;display:block;padding:8px 16px;font-size:15px;font-weight:550;line-height:20px;color:var(--soft);text-decoration:none;white-space:nowrap;transition:color .2s}
+#bar nav a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--mag);transition:width .25s,left .25s}
+#bar nav a:hover,#bar nav a:focus-visible{color:var(--ink)}#bar nav a:hover::after{width:100%;left:0}
+#tools{display:flex;align-items:center;gap:8px}
+#tools button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#tools button:hover{background:var(--tint);color:var(--mag)}
+#bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mode .sun,.night #mode .moon,#menu .x,#menu[aria-expanded=true] .bars{display:none}.night #mode .sun,#menu[aria-expanded=true] .x{display:block}
+.cta{display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:10px;background:var(--magfill);color:#fff;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.cta:hover{filter:brightness(1.12)}
+#menu,#bar nav .cta{display:none!important}
+@media(max-width:939px){
+ html{scroll-padding-top:64px}
+ #bar>div{height:64px;flex-wrap:nowrap}#tools .cta{display:none}#menu{display:grid!important}
+ #bar nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px max(5vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - 64px);overflow-y:auto}
+ #bar.open nav{display:flex}#bar.open{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+ #bar nav a{padding:14px 16px;font-size:17px;line-height:24px;color:var(--ink)}#bar nav a::after{display:none}
+ #bar nav .cta{display:flex!important;margin-top:8px;color:#fff;min-height:44px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){#bar nav a,#bar nav a::after,.fill{transition:none!important}}
+
+#about .in{display:grid;gap:32px 72px;align-items:center}
+#pic{display:block;width:min(100%,320px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1.5px solid var(--coast);background:var(--mid)}
+#about .nums{margin-top:34px}.said{margin:0;font-size:15px!important}.said:not(:empty){margin-top:12px!important}
+#about p{margin-top:16px;font-size:19px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:24px 18px;margin:0}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums dd{margin:0;font-size:clamp(50px,5vw,64px);font-weight:750;line-height:1;letter-spacing:-.03em}
+.nums dt{font-weight:500;line-height:1.35;margin-top:6px}
+@media(max-width:519px){.nums{grid-template-columns:1fr 1fr}}
+@media(min-width:800px){#about .in{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}#pic{width:100%;max-width:380px}}
+
+
+.work{display:grid;gap:8px 56px;margin-top:28px}
+#idx{display:flex;flex-wrap:wrap;gap:0 22px}
+#idx a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+#idx a:hover{text-decoration:underline}
+@media(min-width:1000px){.work{grid-template-columns:200px minmax(0,1fr);margin-top:40px}
+ #idx{position:sticky;top:116px;display:grid;align-content:start;align-self:start}
+ #idx a{position:relative;padding:8px 0 8px 32px;min-height:52px;line-height:1.25}
+ #idx a::before{content:"";position:absolute;left:3px;top:50%;translate:0 -50%;width:11px;height:11px;border:2.5px solid var(--mag);border-radius:50%;background:var(--bg);z-index:1}
+ #idx a:not(:last-child)::after{content:"";position:absolute;left:10px;top:50%;height:100%;border-left:2.5px dashed var(--mag)}
+ #idx a.on{color:var(--mag)}#idx a.on::before{background:var(--mag)}}
+.case{scroll-margin-top:24px;padding-block:36px 56px;border-top:1.5px solid var(--line)}
+@media(min-width:1000px){.case:first-child{border-top:0;padding-top:0}}
+.case h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.015em}
+.who{color:var(--soft);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.tags li{background:var(--mid);border-radius:4px;padding:4px 10px;font-size:15px;font-weight:550}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.text{display:grid;gap:24px 48px;margin-top:28px}
+@media(min-width:760px){.text{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.text dl,.text>div{margin:0;display:grid;gap:18px;align-content:start}
+.case dt{font-weight:700}.case dd{margin:2px 0 0;max-width:64ch}
+
+.shots{margin-top:24px;border-radius:6px;background:var(--f);color:var(--fi);border:1.5px solid var(--coast)}
+.row{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 24px 16px;justify-content:safe center;border-radius:6px}
+.row figure{flex:none;width:232px;margin:0;scroll-snap-align:center}
+figcaption{margin-top:12px;font-weight:650;text-align:center;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;padding:0 24px 14px}
+.foot small{color:inherit}.foot span{display:flex;gap:8px}
+.foot button{width:44px;height:44px;border:1.5px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.foot button:focus-visible,.row:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.foot span[hidden]{display:none}
+.ph{height:456px;border:8px solid light-dark(#10202b,#30424e);border-radius:34px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;font-size:15px;line-height:1.4}
+.pic{display:block;width:100%;height:auto;border-radius:22px;border:1.5px solid light-dark(#10202b33,#30424e)}
+.ph header{font-weight:700;font-size:16px;padding:20px 16px 10px}
+.ph canvas{flex:1;width:100%;min-height:0;display:block;border-block:1.5px solid var(--coast)}
+.ph .p{padding:10px 16px 18px}.ph .p b{display:block}.ph .bad{color:var(--mag)}
+.ph .m{flex:1;display:flex;flex-direction:column;gap:14px;padding:4px 16px 18px}
+.ph .big{font-size:31px;font-weight:750;line-height:1.1;letter-spacing:-.02em}
+.ph dl{margin:0;display:block}.ph dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1.5px solid var(--line)}
+.ph dt{font-weight:500!important;color:var(--soft)}.ph dd{margin:0!important;font-weight:650;text-align:end}
+.ph .n{background:var(--land);color:var(--landink);border-radius:8px;padding:10px 12px}
+.ph .b{margin-top:auto;background:var(--magfill);color:#fff;font-weight:650;border-radius:10px;padding:12px;text-align:center}
+.ph .b.q{margin:0;background:none;color:var(--ink);border:1.5px solid var(--line)}
+.ph svg{display:block;margin:10px auto 0}
+
+.route{list-style:none;margin:0;padding:0;display:grid}
+.route>li{position:relative;padding:0 0 18px 32px}
+.route>li::before{content:"";position:absolute;left:3px;top:5px;width:11px;height:11px;border:2.5px solid var(--mag);border-radius:50%;background:var(--bg);z-index:1}
+.route>li.ok::before{background:var(--mag)}
+.route>li::after{content:"";position:absolute;left:10px;top:8px;bottom:-8px;border-left:2.5px dashed var(--mag)}
+.route>li:last-child{padding-bottom:0}.route>li:last-child::after{display:none}
+pre{margin:0;overflow-x:auto;padding:20px 22px;background:var(--mid);border-radius:6px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.more{margin:0;padding:0;list-style:none}
+.more li{padding:16px 0;border-top:1.5px solid var(--line)}.more a{font-weight:700}
+
+#approach{background:var(--land);color:var(--landink);border-block:1.5px solid var(--coast)}
+#approach .grid{display:grid;gap:32px 56px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#approach h3{margin-bottom:8px}
+
+#jobs{margin-top:40px}
+#jobs.route>li{padding-bottom:36px}#jobs.route>li:last-child{padding-bottom:0}
+.job{display:grid;gap:4px 40px}
+.job time{font-weight:700;font-variant-numeric:tabular-nums}
+.job span{color:var(--soft)}.job ul{margin:10px 0 0;padding-left:20px;max-width:70ch}.job li{margin-top:5px}.job li::marker{color:var(--mag)}
+@media(min-width:860px){.job{grid-template-columns:210px minmax(0,1fr)}}
+
+#skills{background:var(--mid);border-block:1.5px solid var(--line)}
+#skills h2{text-align:center;font-size:clamp(34px,4.4vw,48px)}
+.eye{margin:0 auto 10px;text-align:center;color:var(--mag);font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+#sk{display:grid;gap:32px;margin-top:clamp(36px,5vw,64px)}
+@media(min-width:800px){#sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,32px);box-shadow:0 8px 24px light-dark(#0b3a5518,#0006)}
+.card h3{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:650;margin-bottom:24px}
+.card h3 svg{flex:none;width:40px;height:40px;padding:10px;border-radius:12px;background:var(--tint);color:var(--mag);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv{display:flex;justify-content:space-between;font-size:15px;font-weight:550;margin-bottom:8px}.lv b{color:var(--mag);font-weight:650}
+.bar{height:10px;border-radius:9px;background:color-mix(in srgb,var(--line) 55%,transparent);overflow:hidden;margin-bottom:20px}
+.fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mag),color-mix(in srgb,var(--mag) 68%,var(--bg)));transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--tint);color:var(--mag);border-radius:12px;padding:6px 12px;font-size:15px;line-height:20px;font-weight:550}
+
+#contact{background:var(--mid);border-top:1.5px solid var(--line)}
+#contact h2{text-align:center;font-size:clamp(34px,4.4vw,48px)}
+.lead{margin:16px auto 0;max-width:672px;text-align:center;color:var(--soft)}
+.talk{display:grid;gap:40px 64px;margin-top:clamp(36px,5vw,64px);align-items:start}
+@media(min-width:860px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.talk h3{font-size:20px;font-weight:650;letter-spacing:0;margin-bottom:16px}
+.talk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info{display:flex;align-items:center;gap:16px;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:16px}
+.info i{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--mag)}
+.info div{flex:1;line-height:24px}.info span{display:block;font-size:15px;line-height:20px;color:var(--soft)}.info b{font-weight:600;overflow-wrap:anywhere}.info a{text-decoration:none}.info a:hover{color:var(--mag);text-decoration:underline}
+#copy,.social a{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:color .2s,background .2s}
+#copy{width:44px;height:44px;border:0}
+#copy:hover,.social a:hover{background:var(--tint);color:var(--mag)}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 32px}
+#copied{display:block;min-height:0;font-size:15px;color:var(--mag)}
+.hire{background:var(--magfill);color:#fff;border-radius:16px;padding:24px}
+.hire h3{font-size:17px;margin-bottom:6px}.hire p{font-size:16px}
+#form{display:grid;gap:20px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,32px);box-shadow:0 8px 24px light-dark(#0b3a5518,#0006)}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#form label{display:block;font-size:15px;font-weight:600}
+#form input,#form textarea{display:block;width:100%;margin-top:8px;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid light-dark(#8ba3b0,#41606f);background:light-dark(#f7fbfd,#0b1822);color:var(--ink);font:400 16px/1.45 Archivo,Arial,sans-serif}
+#form textarea{min-height:140px;resize:vertical}#form ::placeholder{color:light-dark(#5d727e,#8ba0ab);opacity:1}
+#send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 32px;border:0;border-radius:12px;background:var(--magfill);color:#fff;font:600 17px Archivo,Arial,sans-serif;cursor:pointer;justify-self:start}
+#send:hover{filter:brightness(1.12)}#send svg{width:18px;height:18px}
+@media(max-width:600px){#send{width:100%}.info{gap:10px;padding:12px}.info b{font-size:15.5px}#copy{width:40px}}
+#after{display:grid;gap:10px;font-size:15px}#after:empty{display:none}#after button{justify-self:start;font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--mag);border-radius:10px;background:none;color:var(--mag);cursor:pointer}
+footer{padding:20px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between}
+</style>
+<script>try{const m=localStorage.getItem('mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch{}</script>
+</head>
+<body id="top">
+<header id="bar"><div>
+  <a id="me" href="#top" aria-label="Muhammad Shahid, back to top"><img src="avatar.jpg" alt="" width="40" height="40"><span>Shahid<b>.</b></span></a>
+  <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#approach">How I Lead</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="cta" href="#contact">Get in Touch</a></nav>
+  <div id="tools">
+    <button id="mode" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    <a class="cta" href="#contact">Get in Touch</a>
+    <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div></header>
+
+<section id="hero" aria-label="Introduction">
+  <div class="band"><div class="in">
+    <div id="say">
+      <h1>Muhammad Shahid</h1>
+      <p>Senior Flutter engineer and technical lead in Dubai. For seven years I have built iOS and Android apps, from navigation charts at sea to food delivery.</p>
+      <div class="go"><a href="#projects">See the work</a><a href="#contact">Get in touch</a></div>
+    </div>
+  </div></div>
+  <div id="sea"><canvas id="chart" role="img" aria-label="Illustrated nautical chart. A ship follows a planned route from deep water into a harbour, past shoals, with depths in metres."></canvas>
+    <button id="play" type="button"><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
+  <div id="ctl"><div class="in">
+    <label for="safe"><span>Safety depth <output id="val" for="safe">6 m</output></span><input id="safe" type="range" min="3" max="15" step="0.5" value="6"></label>
+    <div id="state" role="status"></div>
+    <small>Invented coastline, drawn live. Not for navigation.</small>
+  </div></div>
+</section>
+
+<main>
+<section id="about" class="band"><div class="in">
+  <img id="pic" src="photo.jpg" alt="Muhammad Shahid" width="480" height="600">
+  <div><h2>From Android developer to technical lead</h2>
+    <p>I started in native Android in 2018, then built native and cross-platform apps for teams in Pakistan, Saudi Arabia and the UAE. Today I lead a Flutter codebase in Dubai. I set the architecture, review the code and still write it. I have built backends too, so I can discuss an API from both sides.</p>
+    <div class="go"><a class="cv" href="Muhammad_Shahid_CV.pdf" download="Muhammad_Shahid_CV.pdf">Download CV</a></div><p class="said" role="status"></p>
+  <dl class="nums">
+    <div><dt>years building mobile apps</dt><dd>7</dd></div><div><dt>apps shipped to the stores</dt><dd>10+</dd></div><div><dt>companies</dt><dd>5</dd></div><div><dt>countries</dt><dd>3</dd></div>
+  </dl></div>
+</div></section>
+
+<section id="skills" class="band"><div class="in">
+  <p class="eye">Capabilities</p><h2>What I build with</h2>
+  <div id="sk"></div>
+</div></section>
+
+<section id="projects" class="band"><div class="in">
+  <h2>Selected work</h2>
+  <div class="work">
+  <nav id="idx" aria-label="Projects"><a href="#charts">Nautical charts</a><a href="#eats">Move Eats</a><a href="#restaurant">Move Restaurant</a><a href="#karaji">Karaaji</a><a href="#code">Open code</a></nav>
+  <div>
+  <article class="case" id="charts">
+    <h3>Nautical charts in Flutter</h3><p class="who">Tridel Technologies, Dubai. 2023 to 2025.</p>
+    <ul class="tags" aria-label="Technology"><li>Flutter</li><li>Dart</li><li>S-57</li><li>Custom drawing</li><li>Geospatial parsing</li><li>GitLab CI</li></ul>
+    <div class="shots" style="--f:var(--shoal);--fi:var(--ink)"><div class="row" tabindex="0" role="region" aria-label="Chart screens"><figure><div class="ph" style="color-scheme:light"><header>Harbour approach</header><canvas id="c1" aria-hidden="true"></canvas><div class="p"><b>Safety depth 6 m</b><span id="o1"></span></div></div><figcaption>Day palette</figcaption></figure><figure><div class="ph" style="color-scheme:dark"><header>Harbour approach</header><canvas id="c2" aria-hidden="true"></canvas><div class="p"><b>Safety depth 6 m</b><span id="o2"></span></div></div><figcaption>Night palette</figcaption></figure><figure><div class="ph" style="color-scheme:light"><header>Harbour approach</header><canvas id="c3" aria-hidden="true"></canvas><div class="p"><b>Safety depth 9 m</b><span id="o3"></span></div></div><figcaption>Shallow water warning</figcaption></figure></div><div class="foot"><small>Illustrated screens, not the shipped app.</small><span hidden><button type="button" data-d="-1" aria-label="Previous screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3 6 9l6 6"/></svg></button><button type="button" data-d="1" aria-label="Next screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 3 6 6-6 6"/></svg></button></span></div></div>
+    <div class="text"><dl>
+      <div><dt>The problem</dt><dd>S-57 is the international exchange format for electronic navigational charts. It describes coastlines, depths, buoys and lights as geographic objects, not pictures. The app has to turn that data into a chart people can read and trust.</dd></div></dl><dl>
+      <div><dt>What I did</dt><dd>I engineered the S-57 rendering in Flutter: the geospatial parsing, and the custom drawing that puts it on screen.</dd></div>
+      <div><dt>The hardest part</dt><dd>Keeping it both fast and exact. A chart holds a lot of detail and has to respond quickly, but speed can't cost accuracy. A depth or a buoy drawn in the wrong place could mislead a navigator.</dd></div></dl></div>
+  </article>
+
+  <article class="case" id="eats">
+    <h3>Move Eats food delivery</h3><p class="who">Karaaji. Remote, 2023.</p>
+    <ul class="tags" aria-label="Technology"><li>Flutter</li><li>Dart</li><li>Laravel</li><li>Firebase</li><li>Cloud Firestore</li><li>Stripe</li><li>Google Maps</li></ul>
+    <div class="shots" style="--f:var(--mid);--fi:var(--ink)"><div class="row" tabindex="0" role="region" aria-label="Move Eats images"><figure><img class="pic" src="move-eats-1.jpg" width="369" height="800" loading="lazy" alt="Move Eats home screen with food categories, popular food nearby and new arrivals. Headline: Barbados, fastest food delivery."><figcaption>Home screen</figcaption></figure><figure><img class="pic" src="move-eats-2.jpg" width="369" height="800" loading="lazy" alt="Move Eats restaurant page with distance, delivery time, reviews, offers, menu and cart. Headline: Order anything."><figcaption>Restaurant and menu</figcaption></figure><figure><img class="pic" src="move-eats-3.jpg" width="369" height="800" loading="lazy" alt="Illustration of a courier riding an electric scooter with a delivery bag. Headline: Fast and affordable."><figcaption>Delivery by eScooter</figcaption></figure></div><div class="foot"><small>Promotional images from the project.</small><span hidden><button type="button" data-d="-1" aria-label="Previous screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3 6 9l6 6"/></svg></button><button type="button" data-d="1" aria-label="Next screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 3 6 6-6 6"/></svg></button></span></div></div>
+    <div class="text"><dl>
+      <div><dt>What it is</dt><dd>An online food delivery platform for Barbados. People find a restaurant or community vendor, check its menu, reviews and offers, and order. Couriers deliver by eScooter.</dd></div></dl><dl>
+      <div><dt>What I did</dt><dd>I built most of the features, including live order tracking and payments. I worked on both the Flutter app and the Laravel backend.</dd></div>
+      <div><dt>How it is built</dt><dd>A Flutter app and a Laravel backend. Cloud Firestore, part of Firebase, sends live order updates to the app. Stripe handles payments and Google Maps handles location.</dd></div></dl></div>
+  </article>
+
+  <article class="case" id="restaurant">
+    <h3>Move Restaurant partner app</h3><p class="who">Karaaji. Remote, 2023.</p>
+    <ul class="tags" aria-label="Technology"><li>Flutter</li><li>Dart</li><li>Laravel</li><li>Firebase</li><li>Cloud Firestore</li><li>Google Maps</li></ul>
+    <div class="shots" style="--f:var(--shoal);--fi:var(--ink)"><div class="row" tabindex="0" role="region" aria-label="Move Restaurant images"><figure><img class="pic" src="move-restaurant-1.jpg" width="369" height="800" loading="lazy" alt="Illustration of a restaurant front. Headline: Move delivery partner, reach new customers."><figcaption>For restaurants</figcaption></figure><figure><img class="pic" src="move-restaurant-2.jpg" width="369" height="800" loading="lazy" alt="Illustration of a phone showing one new notification. Headline: Manage your orders."><figcaption>New order alert</figcaption></figure><figure><img class="pic" src="move-restaurant-3.jpg" width="369" height="800" loading="lazy" alt="A hand holding a phone with a live map and scooter route. Headline: Order updates."><figcaption>Live updates</figcaption></figure></div><div class="foot"><small>Promotional images from the project.</small><span hidden><button type="button" data-d="-1" aria-label="Previous screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3 6 9l6 6"/></svg></button><button type="button" data-d="1" aria-label="Next screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 3 6 6-6 6"/></svg></button></span></div></div>
+    <div class="text"><dl>
+      <div><dt>What it is</dt><dd>The restaurant side of Move Eats. Merchant partners manage their orders here, get a notification when a new one arrives, and follow its progress in real time.</dd></div></dl><dl>
+      <div><dt>What I did</dt><dd>I built most of the features here too, working on both the Flutter app and the Laravel backend.</dd></div>
+      <div><dt>How it is built</dt><dd>A Flutter app and a Laravel backend. As in Move Eats, Cloud Firestore sends live order updates to the app. Google Maps handles location.</dd></div></dl></div>
+  </article>
+
+  <article class="case" id="karaji">
+    <h3>Karaaji car workshops and parts</h3><p class="who">Karaaji, Dammam, Saudi Arabia. Remote, 2023.</p>
+    <ul class="tags" aria-label="Technology"><li>Flutter</li><li>Android</li><li>iOS</li><li>App Store</li><li>Google Play</li></ul>
+    <div class="shots" style="--f:var(--land);--fi:var(--landink)"><div class="row" tabindex="0" role="region" aria-label="Karaaji screens"><figure><div class="ph"><header>Workshops</header><div class="m"><div class="big">Find a workshop</div><dl><div><dt>Brakes and tyres</dt><dd>Open</dd></div><div><dt>Engine repair</dt><dd>Open</dd></div><div><dt>Car electrics</dt><dd>Closed</dd></div></dl><div class="b">View workshop</div></div></div><figcaption>Find a workshop</figcaption></figure><figure><div class="ph"><header>Spare parts</header><div class="m"><div class="big">Front brake pads</div><dl><div><dt>For</dt><dd>Your car</dd></div><div><dt>Supplier</dt><dd>In stock</dd></div></dl><div class="n">Check that the part fits before you order.</div><div class="b">Choose this part</div></div></div><figcaption>Choose a part</figcaption></figure><figure><div class="ph"><header>Your order</header><div class="m"><div class="big">On its way</div><ol class="route"><li class="ok">Order placed</li><li class="ok">Collected from supplier</li><li>Delivered to you</li></ol><dl><div><dt>Item</dt><dd>Front brake pads</dd></div></dl><div class="b">Contact courier</div></div></div><figcaption>Have it delivered</figcaption></figure></div><div class="foot"><small>Illustrated screens, not the shipped app.</small><span hidden><button type="button" data-d="-1" aria-label="Previous screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3 6 9l6 6"/></svg></button><button type="button" data-d="1" aria-label="Next screen"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 3 6 6-6 6"/></svg></button></span></div></div>
+    <div class="text"><dl>
+      <div><dt>The problem</dt><dd>Finding a good car workshop or the right spare part can take a lot of searching. Karaaji brought both into one app, so people could find and choose the right one from home. Couriers delivered orders from suppliers.</dd></div></dl><dl>
+      <div><dt>What I did</dt><dd>I shipped the new Flutter app to both stores and owned its release end to end: submission, review responses and launch. I also guided architecture and Git workflow for a distributed team.</dd></div></dl></div>
+  </article>
+
+  <article class="case" id="code">
+    <h3>Code you can read</h3>
+    <div class="text"><ul class="more">
+      <li><a href="https://github.com/Muhammad-Shahid423/flutter_custom_navigation_clean">Flutter custom navigation</a><br>A custom Navigator 2.0 router with deep linking, page transitions and a native splash screen.</li>
+      <li><a href="https://github.com/Muhammad-Shahid423/flutter-animations-exmaples">Flutter animations</a><br>3D rotation, custom clip paths and animated page transitions.</li>
+      <li><a href="https://github.com/Muhammad-Shahid423/expense-manager-react-native">Expense manager</a><br>A React Native app in TypeScript, organised with clean architecture.</li></ul>
+<pre tabindex="0" aria-label="Folder structure of Flutter custom navigation">lib/
+  app/           theme, router
+  core/
+    navigation/
+  data/          models, repositories
+  domain/        entities, use cases
+  presentation/  one folder per feature
+  main.dart</pre></div>
+  </article>
+  </div></div>
+</div></section>
+
+<section id="approach" class="band"><div class="in">
+  <h2>How I lead a mobile codebase</h2>
+  <div class="grid">
+    <div><h3>Architecture holds its shape</h3><p>I set the direction, keep shared components and platform layers clean, and stop drift in review before it spreads.</p></div>
+    <div><h3>Reviews teach</h3><p>I mentor junior and mid-level engineers through code review, pairing and technical grooming.</p></div>
+    <div><h3>Releases are routine</h3><p>GitHub Actions and Fastlane build, sign, test and roll out each environment in stages.</p></div>
+    <div><h3>APIs get challenged early</h3><p>I review payloads, versioning, pagination and errors with backend teams before work starts. I have built backends too.</p></div>
+    <div><h3>Debt goes in the plan</h3><p>I track technical debt and negotiate time for it, so it never builds up in silence.</p></div>
+    <div><h3>People answer for AI code</h3><p>I use Claude Code, Copilot and Cursor daily for code, tests and refactoring. A person is accountable for everything merged.</p></div>
+  </div>
+</div></section>
+
+<section id="experience" class="band"><div class="in"><h2>Experience</h2><ol id="jobs" class="route"></ol></div></section>
+
+<section id="contact" class="band"><div class="in">
+  <p class="eye">Get in Touch</p><h2>Let's work together</h2>
+  <p class="lead">Tell me what you are building and where it is stuck. Email me directly, or write your message here.</p>
+  <div class="talk">
+    <div>
+      <h3>Contact Information</h3>
+      <div class="info"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></i><div><span>Email</span><b><a id="mail" href="mailto:shahid.afzal423@gmail.com">shahid.afzal423@gmail.com</a></b><span id="copied" role="status"></span></div><button id="copy" type="button" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+      <div class="info"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6.500-8 12-8 12s-8-5.500-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><div><span>Location</span><b>Dubai, United Arab Emirates</b></div></div>
+      <h3 style="margin-top:32px">Connect with me</h3>
+      <div class="social"><a href="https://github.com/Muhammad-Shahid423" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.500-5-2.500-7-3m14 6v-3.870a3.370 3.370 0 0 0-.940-2.610c3.140-.350 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.650 16 2.480a13.380 13.380 0 0 0-7 0C6.270.650 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/></svg></a><a href="https://www.linkedin.com/in/muhammad-shahid-11698a165" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://wa.me/971553693942" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 1.650-3.800a9 9 0 1 1 3.400 2.900L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a><a href="mailto:shahid.afzal423@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+      <div class="hire"><h3>Hiring for a mobile role?</h3><p>I'm open to full-time roles and freelance projects. Tell me what you need.</p></div>
+    </div>
+    <form id="form">
+      <div class="two"><label>Your Name<input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="80" required></label>
+      <label>Email Address<input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" maxlength="120" required></label></div>
+      <label>Subject<input id="f-subject" name="subject" type="text" placeholder="Project inquiry" maxlength="120" required></label>
+      <label>Message<textarea id="f-message" name="message" placeholder="Tell me about your project" maxlength="1500" required></textarea></label>
+      <button id="send" type="submit">Send Message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></button>
+      <small>Opens your email app with the message filled in.</small>
+      <div id="after" role="status"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><small>Muhammad Shahid, Dubai, United Arab Emirates</small><small>The chart on this page is an illustration. Not for navigation.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const jobs=[
+["Sep 2025 to now","Senior Flutter Developer","BAB Alomda Information Technology, Dubai",["Technical lead for Flutter apps on Android, iOS and desktop: architecture, review standards, estimation and mentoring.","Run CI/CD in GitHub Actions and Fastlane, from builds and signing to tests and staged store releases.","Build real-time features over WebSockets and Dart streams, with Arabic right-to-left support.","Own startup time, memory use, offline behaviour and store compliance."]],
+["Dec 2023 to Sep 2025","Flutter and React Native Developer","Tridel Technologies, Dubai",["Engineered S-57 nautical chart rendering in Flutter.","Maintained production Flutter and React Native apps through multiple releases and platform upgrades.","Built services in Spring Boot and Node.js, and tuned PostgreSQL, MySQL and MongoDB schemas.","Standardised branching, environments and releases in GitLab CI."]],
+["Mar to Oct 2023","Flutter Developer","Karaaji, Dammam (remote)",["Shipped a new Flutter app to the App Store and Google Play, from submission to release.","Guided architecture and Git workflow through code review."]],
+["Aug 2020 to Mar 2023","Senior Mobile Application Developer","TriTechTeal Technologies, Islamabad",["Built and supported native Android, native iOS and Flutter apps across multiple client projects.","Refactored legacy modules with Clean Architecture as the products grew.","Integrated Firebase sign-in, messaging, Firestore and analytics."]],
+["Oct 2018 to Sep 2019","Android Developer","Graystork Application, Islamabad",["Delivered native Android apps from requirements to Play Store release.","Integrated payment gateways and third-party SDKs.","Mentored interns and junior developers."]],
+["2016 to 2020","BS in Information Technology","PMAS Arid Agriculture University, Rawalpindi",[]]];
+$('jobs').innerHTML=jobs.map((j,i)=>`<li${i?'':' class="ok"'}><article class="job"><time>${j[0]}</time><div><h3>${j[1]}</h3><span>${j[2]}</span>${j[3].length?`<ul>${j[3].map(b=>`<li>${b}</li>`).join('')}</ul>`:''}</div></article></li>`).join('');
+const sk=[
+["Mobile Development",'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',[["Flutter",100],["Android",80],["React Native",75],["iOS",65]]],
+["Languages & Frameworks",'<path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>',"Flutter,Dart 3,Kotlin,Java,Swift,BLoC,Riverpod,Provider,GetIt,React Native,TypeScript,Node.js,NestJS,Laravel,Spring Boot,REST,GraphQL,WebSockets,Dio,Retrofit,Google Maps"],
+["Tools & Technologies",'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4.2l-2.8 2.8 1.2 2.2 2.2 1.2 1-1a4.5 4.5 0 0 1-6.200 4.500L7 21a2.500 2.500 0 0 1-4-4l9-9"/>',"Firebase,Crashlytics,Firestore,Cloud Messaging,GitHub Actions,GitLab CI,Fastlane,App Store,Google Play,Figma,PostgreSQL,MySQL,MongoDB,OpenAI API,Anthropic API,Claude Code,GitHub Copilot,Cursor"],
+["Concepts & Practices",'<path d="M9 18h6M10 22h4M8.500 14.500A6.500 6.500 0 1 1 15.500 14.500L15 18H9z"/>',"Clean Architecture,MVVM,SOLID Principles,Repository Pattern,Dependency Injection,Modularisation,Unit Testing,Widget Testing,Integration Testing,CI/CD Pipelines,Code Review,Offline-First Sync,OAuth2 & SSO,Secure Storage,AES Encryption,Memory Profiling,Arabic & RTL,Agile & Scrum"]];
+$('sk').innerHTML=sk.map(([t,ic,v,n])=>`<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${t.replace('&','&amp;')}</h3>${Array.isArray(v)?v.map(([a,b])=>`<div class="lv"><span>${a}</span><b>${b}%</b></div><div class="bar" aria-hidden="true"><div class="fill" style="width:${b}%"></div></div>`).join(''):`<ul class="chips">${v.split(',').map(c=>`<li>${c.replace('&','&amp;')}</li>`).join('')}</ul>`}${n?`<p class="todo">${n}</p>`:''}</article>`).join('');
+/* Bars are full width in the page and only replay their fill when first seen. */
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const bo=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;bo.disconnect();document.querySelectorAll('.fill').forEach(f=>{const w=f.style.width;f.style.transition='none';f.style.width='0';f.offsetWidth;f.style.transition='';f.style.width=w})},{threshold:.3});bo.observe($('sk').firstElementChild)}
+
+/* Menu and light or dark mode. A choice made here wins over the device setting and is remembered. */
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+const night=()=>{const m=root.dataset.mode||root.dataset.theme;return m==='dark'||m==='light'?m==='dark':mq.matches};
+const showMode=()=>{const n=night();root.classList.toggle('night',n);$('mode').setAttribute('aria-label',n?'Switch to light mode':'Switch to dark mode');$('mode').title=n?'Light mode':'Dark mode'};
+$('mode').onclick=()=>{const m=night()?'light':'dark';root.dataset.mode=m;try{localStorage.setItem('mode',m)}catch{}};showMode();
+const openMenu=o=>{$('bar').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=()=>openMenu(!$('bar').classList.contains('open'));
+$('nav').onclick=e=>{if(e.target.closest('a'))openMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('bar').classList.contains('open')){openMenu(false);$('menu').focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('#bar'))openMenu(false)});
+
+/* CV: a normal download on your own site; inside Claude's viewer the file is saved through its download prompt. */
+let saver;const getSaver=()=>window.claude?.use?(saver??=Promise.resolve(window.claude.use('downloads')).catch(()=>null)):null;getSaver();
+document.querySelectorAll('a.cv').forEach(a=>a.onclick=async e=>{if(!window.claude?.use)return;e.preventDefault();
+ const out=a.parentElement.nextElementSibling,no="The download isn't available in this view. Email me and I'll send my CV.";out.textContent='';
+ try{const d=await Promise.race([getSaver(),new Promise(f=>setTimeout(f,5000,null))]);if(!d){out.textContent=no;return}
+  const f=await fetch(a.href);if(!f.ok)throw 0;await d.save({filename:a.download,data:await f.blob()});out.textContent='CV saved.'}
+ catch(x){out.textContent=x?.code==='declined'?'':no}});
+$('copy').onclick=async()=>{const o=$('copied');try{await navigator.clipboard.writeText($('mail').textContent);o.textContent='Copied'}catch{getSelection().selectAllChildren($('mail'));o.textContent='Selected, ready to copy'}setTimeout(()=>o.textContent='',2500)};
+/* The form writes an email in the visitor's own app. It can't know whether they press send, so it never says "sent". */
+$('form').onsubmit=e=>{e.preventDefault();const v=n=>$('f-'+n).value.trim(),body=`${v('message')}\n\n${v('name')}\n${v('email')}`,to=$('mail').textContent,out=$('after');
+ const a=document.createElement('a');a.href=`mailto:${to}?subject=${encodeURIComponent(v('subject'))}&body=${encodeURIComponent(body.replace(/\n/g,'\r\n'))}`;document.body.append(a);a.click();a.remove();
+ const p=document.createElement('p'),b=document.createElement('button');p.textContent=`Your message is ready in your email app. Press send there to finish. If nothing opened, copy it and email ${to}.`;
+ b.type='button';b.textContent='Copy message';b.onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${to}\nSubject: ${v('subject')}\n\n${body}`);b.textContent='Copied'}catch{$('f-message').select();b.textContent='Message selected'}};
+ out.replaceChildren(p,b)};
+
+/* Chart: depth in metres at (x,y). x is 0 at the right edge and negative to seaward; y runs 0 to 1. */
+const route=[[-1.02,.9],[-.86,.66],[-.66,.5],[-.46,.47],[-.3,.4],[-.17,.43]];
+const bump=(x,y,a,b,r,s=1)=>Math.exp(-(((x-a)/r)**2+((y-b)/(r*s))**2));
+function toRoute(x,y){let m=9;for(let i=1;i<route.length;i++){const[a,b]=route[i-1],[c,d]=route[i],t=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2)));m=Math.min(m,Math.hypot(x-a-t*(c-a),y-b-t*(d-b)))}return m}
+function depth(x,y){
+ const coast=-.4+.07*Math.sin(5.2*y+.4)+.035*Math.sin(13*y+2)+.012*Math.sin(31*y);
+ let d=44*(coast-x)+2.2*Math.sin(9*x+5*y)+1.5*Math.sin(17*y-7*x)+.6*Math.sin(37*x+23*y);
+ d-=19*bump(x,y,-.8,.24,.12,.8)+26*bump(x,y,-.74,.8,.1,.75)+7*bump(x,y,-.58,.63,.06);
+ const ch=9.4*Math.exp(-((toRoute(x,y)/.052)**2))-1.5;
+ return Math.max(d,x>-.62?ch:-99)}
+/* The ship's course: the route with its corners rounded, as [x, y, distance so far]. */
+const course=[];{const q=[route[0]],to=(a,b,r)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[a[0]+(b[0]-a[0])*r/l,a[1]+(b[1]-a[1])*r/l]};
+ for(let i=1;i<route.length-1;i++){const b=route[i],a=to(b,route[i-1],.04),c=to(b,route[i+1],.04);for(let t=0;t<=1;t+=.125)q.push([0,1].map(n=>(1-t)**2*a[n]+2*t*(1-t)*b[n]+t*t*c[n]))}
+ q.push(route.at(-1));let s=0;q.forEach((p,i)=>{if(i)s+=Math.hypot(p[0]-q[i-1][0],p[1]-q[i-1][1]);course.push([...p,s])})}
+const END=course.at(-1)[2],CRUISE=.042;
+function along(s){s=Math.max(0,Math.min(END,s));let i=1;while(i<course.length-1&&course[i][2]<s)i++;const a=course[i-1],b=course[i],t=(s-a[2])/(b[2]-a[2]||1);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function nearest(x,y){let n=0,m=9;for(let s=0;s<=END;s+=.002){const p=along(s),d=Math.hypot(p[0]-x,p[1]-y);if(d<m){m=d;n=s}}return n}
+/* Movement is on unless the visitor's device asks for less; the button on the chart changes it. */
+let play=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=4,probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+const buoys=[[[-.5,.40],'#d3222a',0],[[-.5,.55],'#1f8a4c',1]];
+/* One chart on one canvas. z is zoom; ox, oy is the sea position of the top right corner; ship is [leg, fraction]. */
+function mk(cv,o){
+const view=cv.getContext('2d'),sheet=document.createElement('canvas'),pen=sheet.getContext('2d'),z=o.z||1,ox=o.ox||0,oy=o.oy||0,main=!!o.main;
+let g=pen,W,H,U,R,k,left,S=o.S,hover=null,grid=null,key='',waves=[];
+/* Voyage: s is distance sailed (null means still at the start), v speed, age and dock are timers in seconds. */
+let clock=0,s=null,s0=0,v=0,age=9,dock=0,alarm=0;
+function build(){
+ W=cv.clientWidth;H=cv.clientHeight;U=H*z;const r=Math.min(2,devicePixelRatio||1),k=W+'x'+H+'@'+r;
+ if(k===key||!W||!H)return;key=k;R=r;for(const c of[cv,sheet]){c.width=W*r;c.height=H*r}pen.setTransform(r,0,0,r,0,0);
+ const nx=Math.ceil(W/C)+2,ny=Math.ceil(H/C)+2,v=new Float32Array(nx*ny);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)v[j*nx+i]=at(i*C,j*C);
+ grid={nx,ny,v}}
+const sea=(px,py)=>[(px-W)/U+ox,py/U+oy],at=(px,py)=>depth(...sea(px,py));
+/* Fill every cell part where depth is below L, then trace the line at L. */
+function band(L,fill,line,w){
+ const{nx,ny,v}=grid,f=new Path2D,s=new Path2D;
+ for(let j=0;j<ny-1;j++){let run=-1;
+  for(let i=0;i<nx-1;i++){
+   const q=[v[j*nx+i],v[j*nx+i+1],v[(j+1)*nx+i+1],v[(j+1)*nx+i]],n=q.filter(z=>z<L).length;
+   if(n===4){if(run<0)run=i;continue}
+   if(run>=0){f.rect(run*C,j*C,(i-run)*C+.4,C+.4);run=-1}
+   if(!n)continue;
+   const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],p=[],x=[];
+   for(let a=0;a<4;a++){const b=(a+1)%4;if(q[a]<L)p.push(c[a]);
+    if((q[a]<L)!==(q[b]<L)){const t=(L-q[a])/(q[b]-q[a]),m=[c[a][0]+t*(c[b][0]-c[a][0]),c[a][1]+t*(c[b][1]-c[a][1])];p.push(m);x.push(m)}}
+   p.forEach((m,a)=>f[a?'lineTo':'moveTo'](m[0]*C,m[1]*C));f.closePath();
+   for(let a=0;a+1<x.length;a+=2){s.moveTo(x[a][0]*C,x[a][1]*C);s.lineTo(x[a+1][0]*C,x[a+1][1]*C)}}
+  if(run>=0)f.rect(run*C,j*C,(nx-run)*C,C+.4)}
+ if(fill){g.fillStyle=fill;g.fill(f)}
+ if(line){g.strokeStyle=line;g.lineWidth=w;g.lineCap='round';g.stroke(s)}}
+const col=n=>{probe.style.colorScheme=o.scheme||'';probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
+const P=p=>[W+(p[0]-ox)*U,(p[1]-oy)*U];
+function text(t,x,y,o={}){g.font=`${o.i?'italic ':''}${o.w||500} ${o.s||13}px Archivo,Arial,sans-serif`;g.textAlign=o.a||'center';g.textBaseline='middle';
+ if(o.halo){g.lineJoin='round';g.lineWidth=4;g.strokeStyle=o.halo;g.strokeText(t,x,y)}g.fillStyle=o.c;g.fillText(t,x,y)}
+function draw(){
+ g=pen;build();if(!grid)return;k={};for(const n of['deep','mid','shoal','very','land','landink','coast','ink','soft','mag','line'])k[n]=col(n);
+ const wide=main&&innerWidth>=1040;left=wide?Math.max(W*.05,(W-1240)/2)+510:0;
+ const busy=[...buoys.map(b=>b[0]),[-.86,.085],[-.8,.085],[-.74,.085]].map(P);
+ g.fillStyle=k.deep;g.fillRect(0,0,W,H);
+ g.strokeStyle=k.line;g.lineWidth=1;g.globalAlpha=.55;g.beginPath();
+ for(let x=W-H*.25;x>left;x-=H*.5){g.moveTo(x,0);g.lineTo(x,H)}for(let y=H*.2;y<H;y+=H*.4){g.moveTo(left,y);g.lineTo(W,y)}g.stroke();g.globalAlpha=1;
+ band(20,k.mid,k.very,1);band(S,k.shoal,null);band(2,k.very,null);
+ for(const L of[5,10])if(Math.abs(L-S)>.3)band(L,null,k.very,1);
+ band(S,null,k.ink,2.4);band(0,k.land,k.coast,1.8);
+ /* soundings */
+ const st=wide?58:main?50:42,fs=main?13:12;let row=0;
+ for(let y=26;y<H-14;y+=st*.82,row++)for(let x=W-18-(row%2)*st/2;x>14;x-=st){
+  const d=at(x,y);if(d<.6||x<left||toRoute(...sea(x,y))*U<(main?.05*U:18)||busy.some(b=>Math.hypot(b[0]-x,b[1]-y)<26))continue;
+  text(d<10?d.toFixed(1):Math.round(d),x,y,{c:d<S?k.ink:k.soft,w:d<S?700:500,s:fs})}
+ /* route, checked against the safety depth */
+ let bad=false;g.lineCap='butt';
+ for(let i=1;i<route.length;i++){const a=P(route[i-1]),b=P(route[i]),n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);
+  for(let j=0;j<n;j++){const t=j/n,u=(j+1)/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,low=at(x,y)<S;bad=bad||low;
+   if(!low&&j%4===3)continue;g.strokeStyle=k.mag;g.lineWidth=low?8:2.6;g.beginPath();g.moveTo(x,y);g.lineTo(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u);g.stroke()}}
+ route.slice(1).forEach(p=>{const[x,y]=P(p);g.beginPath();g.arc(x,y,5.5,0,7);g.fillStyle=k.deep;g.fill();g.strokeStyle=k.mag;g.lineWidth=2.4;g.stroke()});
+ /* where the voyage starts: just inside the left edge, or where this chart asks */
+ {const l=o.ship?o.ship[0]:0,[x]=P(route[l]),[a]=P(route[l+1]),t=o.ship?o.ship[1]:Math.max(0,(26-x)/(a-x));s0=nearest(...[0,1].map(n=>route[l][n]+t*(route[l+1][n]-route[l][n])))}
+ /* places for small waves, on the lines between rows of soundings so they never touch a number */
+ waves=[];if(main)for(let y=26+st*.41,j=0;y<H-14;y+=st*.82,j++)for(let x=W-18-st*.25,i=0;x>left+20;x-=st,i++){const n=Math.abs(Math.sin(i*12.9898+j*78.233)*43758.5453)%1;
+  if(n<.5&&at(x-20,y)>3&&at(x+20,y)>3&&toRoute(...sea(x,y))>.06&&!busy.some(b=>Math.abs(b[0]-x)<52&&Math.abs(b[1]-y)<26))waves.push([x,y,n*2,5+n*6])}
+ {const[x,y]=P([-.2,.19]);g.fillStyle=k.mag;g.globalAlpha=.85;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-10,y+18,x-30,y+30);g.quadraticCurveTo(x-34,y+20,x,y);g.fill();g.globalAlpha=1;
+  g.fillStyle=k.landink;g.beginPath();for(let i=0;i<10;i++){const r=i%2?3.2:8,a=i*Math.PI/5-Math.PI/2;g.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}g.fill();main?text('Light',x+14,y,{a:'left',c:k.landink,w:650,s:14}):text('Light',x,y-17,{c:k.landink,w:650,s:13})}
+ text('Harbour',...P(main?[-.13,.57]:[-.15,.58]),{c:k.landink,w:700,s:main?16:14});
+ if(main)text('North shoal',...P([-.8,.085]),{c:k.ink,i:1,w:600,s:15,halo:k.mid});
+ if(main)$('val').textContent=S+' m';const s=o.out,m=bad?'Route crosses water that is too shallow':'Route is clear';if(s.textContent!==m)s.textContent=m;s.className=bad?'bad':''}
+/* Move the ship on by dt seconds. It stops short of water shallower than the safety depth, and waits. */
+function sail(dt){
+ clock+=dt;age+=dt;const here=s??s0,low=[0,.025,.05].some(n=>depth(...along(here+n))<S);
+ alarm+=((low?1:0)-alarm)*Math.min(1,dt*3);
+ v+=((low?0:Math.min(CRUISE,(END-here)*1.1+.001))-v)*Math.min(1,dt*1.8);s=Math.min(END,here+v*dt);
+ if(s>END-.002&&(dock+=dt)>3.6){s=null;v=dock=age=0}}
+function paint(){
+ if(!grid)return;g=view;g.setTransform(1,0,0,1,0,0);g.drawImage(sheet,0,0);g.setTransform(R,0,0,R,0,0);g.lineCap='round';
+ if(clock){g.strokeStyle=k.very;g.lineWidth=1.6;for(const[x0,y,n,d]of waves){const p=(clock/d+n)%1,x=x0+p*20-10;g.globalAlpha=Math.sin(p*Math.PI)**2;g.beginPath();g.moveTo(x-12,y);g.quadraticCurveTo(x-6,y-5,x,y);g.quadraticCurveTo(x+6,y+5,x+12,y);g.stroke()}}
+ /* the light gives two slow flashes every eight seconds */
+ {const[x,y]=P([-.2,.19]),c=clock%8,f=Math.exp(-(((c-1.2)/.32)**2))+Math.exp(-(((c-2.6)/.32)**2));if(f>.01){g.fillStyle=k.mag;g.globalAlpha=.17*f;for(const r of main?[16,30,46]:[10,18,28]){g.beginPath();g.arc(x,y,r*(.7+.3*f),0,7);g.fill()}}}
+ const here=s??s0,[x,y]=P(along(here)),a=P(along(here-.012)),b=P(along(here+.012)),turn=Math.atan2(b[1]-a[1],b[0]-a[0]),seen=Math.min(1,age/.8)*(1-Math.max(0,Math.min(1,(dock-2.6)/.8)));
+ /* wake, spreading and fading behind the ship */
+ if(v>.001){const len=main?78:46,n=14,side=e=>Array.from({length:n+1},(_,i)=>{const d=12+i*len/n,q=P(along(here-d/U)),r=P(along(here-d/U+.01)),h=Math.atan2(r[1]-q[1],r[0]-q[0]),w=e*(5+i*(main?.95:.6));return[q[0]-Math.sin(h)*w,q[1]+Math.cos(h)*w]});
+  g.strokeStyle=k.ink;g.lineWidth=1.6;g.lineCap='butt';for(const e of[-1,1]){const w=side(e);for(let i=0;i<n;i++){if((here-s0)*U<(i+1)*len/n)break;g.globalAlpha=seen*.6*(1-i/n)*Math.min(1,v/CRUISE);g.beginPath();g.moveTo(...w[i]);g.lineTo(...w[i+1]);g.stroke()}}}
+ /* shallow water alarm */
+ if(alarm>.02&&clock)for(const n of[0,.5]){const p=(clock/2.4+n)%1;g.globalAlpha=seen*alarm*(1-p);g.strokeStyle=k.mag;g.lineWidth=2.4;g.beginPath();g.arc(x,y,18+p*(main?26:16),0,7);g.stroke()}
+ /* vessel */
+ g.globalAlpha=seen;g.save();g.translate(x,y);g.rotate(turn);g.beginPath();g.moveTo(22,0);g.quadraticCurveTo(8,-9,-14,-7);g.lineTo(-14,7);g.quadraticCurveTo(8,9,22,0);g.fillStyle=k.ink;g.fill();g.fillStyle=k.deep;g.fillRect(-9,-3.5,9,7);g.restore();g.globalAlpha=1;
+ /* IALA region A: red to port, green to starboard when entering harbour */
+ for(const[p,c,f]of buoys){const[x,y]=P(p);g.save();g.translate(x,y+(clock?1.4*Math.sin(clock*1.7+f*2):0));g.rotate(clock?.09*Math.sin(clock*1.3+f*2.4):0);g.fillStyle=c;g.strokeStyle=k.ink;g.lineWidth=1.4;g.beginPath();if(f){g.moveTo(0,-15);g.lineTo(7,0);g.lineTo(-7,0)}else g.rect(-5.5,-14,11,14);g.closePath();g.fill();g.stroke();g.beginPath();g.arc(0,2,2.4,0,7);g.fillStyle=k.deep;g.fill();g.stroke();g.restore()}
+ if(hover&&hover[0]>=left){const d=at(hover[0],hover[1]),t=d<0?'Land':d.toFixed(1)+' m';g.font='700 15px Archivo,Arial,sans-serif';const w=g.measureText(t).width+20,x=Math.min(hover[0]+14,W-w-6),y=Math.max(hover[1]-40,6);
+  g.fillStyle=k.ink;g.fillRect(x,y,w,30);text(t,x+w/2,y+16,{c:k.deep,w:700,s:15})}}
+/* Redraw the sheet only when something on it changed; keep moving only while the chart is on screen. */
+let due=0,stale=false,last=0,near=true;
+const tick=now=>{due=0;if(stale){stale=false;draw()}const on=play&&near;if(on&&last)sail(Math.min(.05,(now-last)/1000));last=on?now:0;paint();if(on)kick()};
+const kick=()=>{if(!due)due=requestAnimationFrame(tick)},ask=()=>{stale=true;kick()};
+if('IntersectionObserver'in window)new IntersectionObserver(e=>{near=e.at(-1).isIntersecting;kick()}).observe(cv);
+if(main){const safe=$('safe');safe.oninput=()=>{S=+safe.value;ask()};
+ cv.onpointermove=e=>{const r=cv.getBoundingClientRect();hover=[e.clientX-r.left,e.clientY-r.top];kick()};
+ cv.onpointerleave=()=>{hover=null;kick()}}
+const ro=new ResizeObserver(ask);ro.observe(cv);draw();paint();return ask}
+const all=[mk($('chart'),{main:1,S:6,out:$('state')}),
+ mk($('c1'),{S:6,z:.7,oy:-.2,scheme:'light',ship:[0,.86],out:$('o1')}),
+ mk($('c2'),{S:6,z:.7,oy:-.2,scheme:'dark',ship:[0,.86],out:$('o2')}),
+ mk($('c3'),{S:9,z:1.7,ox:-.3,oy:.2,scheme:'light',ship:[2,.2],out:$('o3')})],redo=()=>{showMode();all.forEach(f=>f())};
+const showPlay=()=>{const b=$('play');b.classList.toggle('off',!play);b.title=play?'Pause movement':'Play movement';b.setAttribute('aria-label',b.title)};
+$('play').onclick=()=>{play=!play;showPlay();redo()};showPlay();
+const mo=new MutationObserver(redo);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-mode']});
+mq.addEventListener('change',redo);
+document.fonts?.ready.then(redo);
+
+/* The bar turns glassy once the page has scrolled under it. */
+const top_=()=>$('bar').classList.toggle('on',$('hero').getBoundingClientRect().top<$('bar').offsetHeight-1);
+/* Project index follows the project being read. */
+const links=[...document.querySelectorAll('#idx a')],cases=links.map(a=>$(a.hash.slice(1)));
+const spy=()=>{let n=0;cases.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.4)n=i});links.forEach((a,i)=>{a.classList.toggle('on',i===n);i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+const moved=()=>{top_();spy()};addEventListener('scroll',moved,{passive:true});addEventListener('resize',moved);moved();
+/* Screen galleries: arrows only where the row scrolls. */
+document.querySelectorAll('.shots').forEach(b=>{const row=b.querySelector('.row'),ctl=b.querySelector('.foot span'),go=d=>row.scrollBy({left:d*258,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ ctl.onclick=e=>{const t=e.target.closest('button');if(t)go(+t.dataset.d)};
+ row.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
+ const rs=new ResizeObserver(()=>{ctl.hidden=row.scrollWidth<=row.clientWidth+2});rs.observe(row)});
+}
+</script>
+</body>
+</html>
